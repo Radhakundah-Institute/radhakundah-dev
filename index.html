@@ -10,14 +10,25 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Keys the logo mark's black background out to transparent -->
+  <!-- Shared pieces: the logo filter and the icon set (Lucide, ISC licence) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="logo-mark-alpha" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.4882 5.0064 0.5054 0 -0.03"/>
     </filter>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
   </svg>
 
-  <section class="hero">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
     <a class="logo" href="./" aria-label="Radhakundah home">
       <img class="logo-mark" src="assets/img/logo-mark.jpeg" alt="" width="44" height="44">
       <span class="logo-text">
@@ -25,7 +36,116 @@
         <span class="logo-strap">Research &amp; wisdom</span>
       </span>
     </a>
-    <img class="hero-image" src="assets/img/simon-prayer-wheel-402.jpg" alt="A row of copper prayer wheels carved with mantras" width="2048" height="1536">
-  </section>
+
+    <!-- Primary navigation: desktop only, centred -->
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li class="has-menu">
+          <button type="button" aria-haspopup="true">explore <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+          <ul class="dropdown">
+            <li><a href="https://radhakundah.com/research">Research</a></li>
+            <li><a href="https://radhakundah.com/articles">Articles</a></li>
+            <li><a href="https://radhakundah.com/media">Media</a></li>
+          </ul>
+        </li>
+        <li><a href="https://radhakundah.com/newsletter">newsletter</a></li>
+        <li class="has-menu">
+          <button type="button" aria-haspopup="true">publish <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+          <ul class="dropdown">
+            <li><a href="https://openresearchnepal.org/index.php/index" target="_blank" rel="noopener noreferrer">Journals</a></li>
+            <li><a href="https://preprints.openresearchnepal.org/" target="_blank" rel="noopener noreferrer">Preprints</a></li>
+          </ul>
+        </li>
+        <li><a href="https://radhakundah.com/services">services</a></li>
+        <li><a href="https://radhakundah.com/about">about</a></li>
+        <li><a href="https://radhakundah.com/contact">contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Right side: search, sign in, menu (phones); social row under it on desktop -->
+    <div class="header-actions">
+      <div class="action-row">
+        <button type="button" class="icon-btn" popovertarget="search-panel" aria-label="Search the site">
+          <svg class="icon"><use href="#i-search"/></svg>
+        </button>
+        <a class="btn-signin" href="https://radhakundah.com/admin">
+          <svg class="icon icon-sm"><use href="#i-login"/></svg> Sign in
+        </a>
+        <button type="button" class="icon-btn menu-btn" popovertarget="mobile-menu" aria-label="Open menu">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+      <ul class="socials" aria-label="Radhakundah on social media">
+        <li><a href="https://www.instagram.com/radhakundah_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg class="icon icon-xs"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://www.facebook.com/radhakundah" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg class="icon icon-xs"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@Radhakundahmedia" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg class="icon icon-xs"><use href="#i-youtube"/></svg></a></li>
+        <li><span class="soon" title="LinkedIn coming soon"><svg class="icon icon-xs"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn coming soon</span></span></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Search panel (opens from the search icon; no JavaScript needed) -->
+  <div id="search-panel" class="search-panel" popover>
+    <form action="https://radhakundah.com/search" method="get" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" name="q" placeholder="Search research, articles, and videos…" aria-label="Search query" autofocus>
+      <button type="submit" class="btn-primary">Search</button>
+      <button type="button" class="icon-btn" popovertarget="search-panel" popovertargetaction="hide" aria-label="Close search">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Mobile menu (phones and tablets) -->
+  <nav id="mobile-menu" class="mobile-menu" popover aria-label="Mobile">
+    <div class="mobile-menu-head">
+      <span class="eyebrow">Menu</span>
+      <button type="button" class="icon-btn" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-links">
+      <li>
+        <details>
+          <summary>explore <svg class="icon icon-sm"><use href="#i-chevron"/></svg></summary>
+          <ul>
+            <li><a href="https://radhakundah.com/research">Research</a></li>
+            <li><a href="https://radhakundah.com/articles">Articles</a></li>
+            <li><a href="https://radhakundah.com/media">Media</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="https://radhakundah.com/newsletter">newsletter</a></li>
+      <li>
+        <details>
+          <summary>publish <svg class="icon icon-sm"><use href="#i-chevron"/></svg></summary>
+          <ul>
+            <li><a href="https://openresearchnepal.org/index.php/index" target="_blank" rel="noopener noreferrer">Journals</a></li>
+            <li><a href="https://preprints.openresearchnepal.org/" target="_blank" rel="noopener noreferrer">Preprints</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="https://radhakundah.com/services">services</a></li>
+      <li><a href="https://radhakundah.com/about">about</a></li>
+      <li><a href="https://radhakundah.com/contact">contact</a></li>
+    </ul>
+    <div class="mobile-menu-foot">
+      <ul class="socials socials-dark" aria-label="Radhakundah on social media">
+        <li><a href="https://www.instagram.com/radhakundah_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg class="icon icon-sm"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://www.facebook.com/radhakundah" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg class="icon icon-sm"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@Radhakundahmedia" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg class="icon icon-sm"><use href="#i-youtube"/></svg></a></li>
+        <li><span class="soon" title="LinkedIn coming soon"><svg class="icon icon-sm"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn coming soon</span></span></li>
+      </ul>
+      <a class="btn-primary btn-block" href="https://radhakundah.com/admin">
+        <svg class="icon icon-sm"><use href="#i-login"/></svg> Sign in
+      </a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero">
+      <img class="hero-image" src="assets/img/simon-prayer-wheel-402.jpg" alt="A row of copper prayer wheels carved with mantras" width="2048" height="1536">
+    </section>
+  </main>
 </body>
 </html>

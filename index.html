@@ -5,7 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Radhakundah</title>
+  <link rel="icon" href="assets/img/logo-mark.jpeg" type="image/jpeg">
+  <link rel="preload" href="assets/img/simon-prayer-wheel-402.jpg" as="image">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Keys the logo mark's black background out to transparent -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="logo-mark-alpha" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.4882 5.0064 0.5054 0 -0.03"/>
+    </filter>
+  </svg>
+
+  <section class="hero">
+    <a class="logo" href="./" aria-label="Radhakundah home">
+      <img class="logo-mark" src="assets/img/logo-mark.jpeg" alt="" width="44" height="44">
+      <span class="logo-text">
+        <span class="logo-name">Radha<span>kundah</span></span>
+        <span class="logo-strap">Research &amp; wisdom</span>
+      </span>
+    </a>
+    <img class="hero-image" src="assets/img/simon-prayer-wheel-402.jpg" alt="A row of copper prayer wheels carved with mantras" width="2048" height="1536">
+  </section>
 </body>
 </html>

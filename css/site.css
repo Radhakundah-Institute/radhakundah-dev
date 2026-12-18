@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border-subtle); }
+.site-header .container { display: flex; align-items: center; min-height: 4.5rem; }
+
+/* logo lockup: fixed colours, never restyled */
+.logo { display: inline-flex; align-items: center; gap: 0.625rem; text-decoration: none; }
+.logo-mark { width: 2.25rem; height: 2.25rem; object-fit: contain; filter: url(#logo-mark-alpha); }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-name { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; color: #142046; }
+.logo-name span { color: #ef9f00; }
+.logo-strap { margin-top: 0.25rem; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7d8299; }
+
+/* main */
+main { flex: 1; }
+
+/* footer */
+.site-footer { background: var(--surface-inverse); color: var(--text-on-inverse); border-top: 3px solid var(--kundah); }
+.site-footer .container { padding-top: 1.5rem; padding-bottom: 1.5rem; font-size: 0.875rem; }

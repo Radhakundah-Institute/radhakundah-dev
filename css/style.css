@@ -224,3 +224,49 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .primary-nav a, .primary-nav button { font-size: calc(0.9375rem + 5px); }
   .primary-nav > ul > li + li::before { margin: 0 0.4rem; }
 }
+
+/* ── Footer (copied from the live site) ─────────────────────── */
+.site-footer {
+  background: var(--navy-900);
+  color: #e3e6ee;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #b87a0a, #f7c75a 50%, #b87a0a) 1;
+}
+.footer-grid {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+}
+.footer-blurb { margin: 1.25rem 0 0; max-width: 20rem; font-size: 0.875rem; line-height: 1.625; color: rgba(211, 216, 228, 0.75); }
+.footer-socials { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; }
+.footer-socials a {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15); color: #e3e6ee;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.footer-socials a:hover { border-color: var(--kundah); background: var(--kundah); color: var(--navy-900); }
+.footer-col h3 {
+  margin: 0; font-size: 0.9375rem; font-weight: 700; text-transform: lowercase;
+  background-image: linear-gradient(100deg, #d98f00 0%, #f7c75a 50%, #ef9f00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.footer-col ul { margin-top: 1rem; display: grid; gap: 0.625rem; }
+.footer-col a { font-size: 0.875rem; text-decoration: none; color: rgba(211, 216, 228, 0.8); transition: color 0.2s; }
+.footer-col a:hover { color: #fff; }
+.footer-contact { gap: 0.75rem !important; font-size: 0.875rem; line-height: 1.5; color: rgba(211, 216, 228, 0.8); }
+.footer-contact li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.footer-contact .icon { margin-top: 0.2rem; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.footer-bottom-inner { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1.25rem; font-size: 0.75rem; color: rgba(211, 216, 228, 0.6); }
+.footer-bottom p { margin: 0; }
+
+@media (min-width: 640px) {
+  .footer-grid, .footer-bottom-inner { padding-left: 2rem; padding-right: 2rem; }
+}
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .footer-brand { grid-column: span 4; }
+  .footer-col { grid-column: span 2; }
+}

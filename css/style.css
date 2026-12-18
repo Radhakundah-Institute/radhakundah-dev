@@ -324,3 +324,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 .hero-amp { font-size: 0.8em; }
+
+/* Block sits in the centre of the hero; its lines are left-aligned */
+.hero-inner { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }

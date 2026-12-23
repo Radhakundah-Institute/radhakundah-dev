@@ -25,8 +25,10 @@
   font-display: swap;
 }
 
-/* Brand tokens (from the live site). Gold is for accents only. */
+/* Brand tokens. Gold is for accents only. */
 :root {
+  color-scheme: dark;
+
   /* Font roles */
   --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
@@ -44,14 +46,24 @@
   --size-label: 0.8125rem;
 
   --kundah: #ef9f00;
-  --navy-50: #eef1f7;
   --navy-900: #1c2a48;
   --navy-950: #0f1830;
-  --surface: #ffffff;
-  --surface-sunken: #f3f5f9;
-  --text-primary: #1c2a48;
-  --text-secondary: #46506b;
-  --text-muted: #5e6780;
+  --black-950: #0b0b0c;
+  --black-900: #18181a;
+  --black-800: #29292c;
+  --grey-100: #f3f5f9;
+
+  /* Colours that change with the background. The default is near-black;
+     .bg-navy and .bg-grey below swap them for one section. */
+  --page: var(--black-950);
+  --surface: var(--black-900);        /* cards, menus, search */
+  --surface-sunken: var(--black-800); /* hover */
+  --text-primary: #f5f5f4;
+  --text-secondary: #c6c6c3;
+  --text-muted: #9b9b97;
+  --accent-text: var(--kundah);
+  --btn-bg: var(--kundah);
+  --btn-text: var(--navy-950);
   --header-h: 4.5rem;
 }
 
@@ -61,6 +73,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--size-body);
   line-height: 1.5;
+  background: var(--page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -72,7 +85,31 @@ h3 { font-size: var(--size-card); line-height: 1.2; letter-spacing: -0.01em; }
 h4 { font-size: var(--size-lead); line-height: 1.3; }
 /* Bold intro line under a heading, and the small label above a card heading */
 .lead { font-size: var(--size-lead); font-weight: 700; line-height: 1.3; }
-.label { font-size: var(--size-label); font-weight: 700; text-transform: lowercase; }
+.label { font-size: var(--size-label); font-weight: 700; text-transform: lowercase; color: var(--accent-text); }
+
+/* The three section backgrounds: near-black (default), navy and light grey.
+   Text, cards and buttons inside follow the background. */
+.bg-navy, .bg-grey { background: var(--page); color: var(--text-primary); }
+.bg-navy {
+  --page: var(--navy-900);
+  --surface: #26375c;
+  --surface-sunken: #31446d;
+  --text-primary: #f3f5f9;
+  --text-secondary: #c5cde0;
+  --text-muted: #a3aec7;
+}
+.bg-grey {
+  color-scheme: light;
+  --page: var(--grey-100);
+  --surface: #ffffff;
+  --surface-sunken: #e6eaf2;
+  --text-primary: var(--navy-900);
+  --text-secondary: #46506b;
+  --text-muted: #5e6780;
+  --accent-text: var(--navy-900); /* gold text is hard to read on light grey */
+  --btn-bg: var(--navy-900);
+  --btn-text: #ffffff;
+}
 /* Nepali text: add class="devanagari" */
 .devanagari { font-family: var(--font-devanagari); line-height: 1.7; }
 ul { list-style: none; margin: 0; padding: 0; }
@@ -109,7 +146,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: 0; right: 0; top: 0;
   bottom: -1.5rem;
   z-index: -1;
-  background: rgba(10, 17, 34, 0.5);
+  background: rgba(8, 8, 9, 0.5);
   -webkit-mask:
     linear-gradient(#000, #000) top / 100% calc(100% - 1.5rem + 2px) no-repeat,
     url("../assets/img/torn-edge.svg") bottom / 100% 1.5rem no-repeat;
@@ -151,10 +188,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   flex-direction: column;
   background: var(--surface);
   color: var(--text-primary);
-  box-shadow: -12px 0 40px rgba(15, 24, 48, 0.25);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
 }
 .mobile-menu:popover-open { display: flex; }
-.mobile-menu::backdrop { background: rgba(15, 24, 48, 0.45); }
+.mobile-menu::backdrop { background: rgba(0, 0, 0, 0.45); }
 .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 1rem 0 1.25rem; }
 .mobile-menu-head .icon-btn:hover { background: var(--surface-sunken); }
 .eyebrow { font-size: calc(0.75rem + 5px); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
@@ -180,7 +217,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   height: 2.75rem; padding: 0 1.25rem; border-radius: 999px;
-  background: var(--navy-900); color: #fff; font-weight: 600; font-size: calc(0.9375rem + 5px); text-decoration: none;
+  background: var(--btn-bg); color: var(--btn-text); font-weight: 600; font-size: calc(0.9375rem + 5px); text-decoration: none;
   transition: background 0.2s;
 }
 .btn-primary:hover { background: linear-gradient(135deg, #f7c35a, #ef9f00 45%, #c97f00); color: var(--navy-950); }
@@ -192,7 +229,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .socials a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
 .socials .soon { opacity: 0.4; }
 .socials-dark a, .socials-dark .soon { width: 2.25rem; height: 2.25rem; color: var(--text-muted); }
-.socials-dark a:hover { background: var(--navy-50); color: var(--text-primary); }
+.socials-dark a:hover { background: var(--surface-sunken); color: var(--text-primary); }
 
 /* ── Search panel: drops down from the top ──────────────────── */
 .search-panel {
@@ -204,16 +241,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border: 0;
   background: var(--surface);
   color: var(--text-primary);
-  box-shadow: 0 12px 30px rgba(15, 24, 48, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
-.search-panel::backdrop { background: rgba(15, 24, 48, 0.35); }
+.search-panel::backdrop { background: rgba(0, 0, 0, 0.35); }
 .search-panel form { display: flex; align-items: center; gap: 0.75rem; max-width: 72rem; margin: 0 auto; }
 .search-panel input { flex: 1; min-width: 0; height: 2.75rem; border: 0; outline: none; background: transparent; font: calc(1rem + 5px) var(--font-sans); color: inherit; }
 .search-panel .icon-btn:hover { background: var(--surface-sunken); }
 .search-panel .btn-primary { display: none; }
 
 /* ── Hero: full screen height and width ─────────────────────── */
-.hero { position: relative; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: var(--navy-950); }
+.hero { position: relative; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: var(--black-950); }
 .hero-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
 /* ── Larger screens ─────────────────────────────────────────── */
@@ -254,7 +291,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .dropdown {
     position: absolute; top: 100%; left: 0; min-width: 10rem;
     padding: 0.25rem 0; margin-top: 0.5rem;
-    background: var(--surface); box-shadow: 0 12px 30px rgba(15, 24, 48, 0.2);
+    background: var(--surface); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     opacity: 0; visibility: hidden; transition: opacity 0.15s;
   }
   .dropdown::before { content: ""; position: absolute; inset: -0.5rem 0 auto 0; height: 0.5rem; } /* hover bridge */
@@ -335,7 +372,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: #fff;
   /* circular shade: lightest in the middle, darkest in the corners */
   background: radial-gradient(circle farthest-corner at 50% 50%,
-    rgba(10, 17, 34, 0.3) 0%, rgba(10, 17, 34, 0.38) 30%, rgba(10, 17, 34, 0.68) 65%, rgba(10, 17, 34, 0.92) 100%);
+    rgba(8, 8, 9, 0.3) 0%, rgba(8, 8, 9, 0.38) 30%, rgba(8, 8, 9, 0.68) 65%, rgba(8, 8, 9, 0.92) 100%);
 }
 .hero-badge {
   display: inline-block;

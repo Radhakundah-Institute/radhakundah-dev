@@ -333,8 +333,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: 6rem 1.25rem 2rem;
   text-align: center;
   color: #fff;
-  /* gentle shade behind the words only, so the photo stays bright at the edges */
-  background: radial-gradient(ellipse 60% 45% at 50% 52%, rgba(10, 17, 34, 0.45), rgba(10, 17, 34, 0));
+  /* circular shade: lightest in the middle, darkest in the corners */
+  background: radial-gradient(circle farthest-corner at 50% 50%,
+    rgba(10, 17, 34, 0.3) 0%, rgba(10, 17, 34, 0.38) 30%, rgba(10, 17, 34, 0.68) 65%, rgba(10, 17, 34, 0.92) 100%);
 }
 .hero-badge {
   display: inline-block;

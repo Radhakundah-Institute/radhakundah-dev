@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Work Sans";
+  src: url("../assets/fonts/work-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* Inter is only used for the small line in the logo */
+@font-face {
   font-family: "Inter";
   src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
@@ -18,23 +25,42 @@
   font-display: swap;
 }
 
-/* Brand tokens (from the live site). Gold is for accents only. */
+/* Brand tokens. Gold is for accents only. */
 :root {
-  /* Font roles, as on the live site */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+
+  /* Font roles */
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
-  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-devanagari: "Noto Serif Devanagari", "Source Serif 4", serif;
+  --font-logo-strap: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: each size grows smoothly from phone (390px) to desktop (1440px) */
+  --size-hero: clamp(2.75rem, 1.914rem + 3.43vw, 5rem);       /* 44 to 80px */
+  --size-title: clamp(2.0625rem, 1.205rem + 3.52vw, 4.375rem); /* 33 to 70px */
+  --size-section: clamp(1.6875rem, 1.386rem + 1.24vw, 2.5rem); /* 27 to 40px */
+  --size-card: clamp(1.375rem, 1.19rem + 0.76vw, 1.875rem);    /* 22 to 30px */
+  --size-lead: clamp(1.1875rem, 1.141rem + 0.19vw, 1.3125rem); /* 19 to 21px */
+  --size-body: 1rem;
+  --size-label: 0.8125rem;
 
   --kundah: #ef9f00;
-  --navy-50: #eef1f7;
   --navy-900: #1c2a48;
-  --navy-950: #0f1830;
-  --surface: #ffffff;
-  --surface-sunken: #f3f5f9;
-  --text-primary: #1c2a48;
-  --text-secondary: #46506b;
-  --text-muted: #5e6780;
+  --black-950: #0b0b0c;
+  --black-900: #18181a;
+  --black-800: #29292c;
+  --grey-100: #f3f5f9;
+
+  /* Colours that change with the background. The default is near-black;
+     .bg-grey below swaps them for one section. */
+  --page: var(--black-950);
+  --surface: var(--black-900);        /* cards, menus, search */
+  --surface-sunken: var(--black-800); /* hover */
+  --text-primary: #f5f5f4;
+  --text-secondary: #c6c6c3;
+  --text-muted: #9b9b97;
+  --accent-text: var(--kundah);
   --header-h: 4.5rem;
 }
 
@@ -42,12 +68,37 @@
 html, body { margin: 0; }
 body {
   font-family: var(--font-sans);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  background: var(--page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-h1, h2 { font-weight: 800; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: lowercase; text-wrap: balance; }
+h1 { font-size: var(--size-title); line-height: 1.12; letter-spacing: -0.03em; }
+h2 { font-size: var(--size-section); line-height: 1.12; letter-spacing: -0.015em; }
+h3 { font-size: var(--size-card); line-height: 1.2; letter-spacing: -0.01em; }
+h4 { font-size: var(--size-lead); line-height: 1.3; }
+/* Bold intro line under a heading, and the small label above a card heading */
+.lead { font-size: var(--size-lead); font-weight: 700; line-height: 1.3; }
+.label { font-size: var(--size-label); font-weight: 700; text-transform: lowercase; color: var(--accent-text); }
+
+/* Two section backgrounds: near-black (default) and light grey.
+   Text and cards inside follow the background. Navy is for text on light grey.
+   Use light grey for only one section on each page. */
+.bg-grey {
+  color-scheme: light;
+  --page: var(--grey-100);
+  background: var(--page);
+  color: var(--text-primary);
+  --surface: #ffffff;
+  --surface-sunken: #e6eaf2;
+  --text-primary: var(--navy-900);
+  --text-secondary: var(--navy-900);
+  --text-muted: var(--navy-900);
+  --accent-text: var(--navy-900); /* gold text is hard to read on light grey */
+}
 /* Nepali text: add class="devanagari" */
 .devanagari { font-family: var(--font-devanagari); line-height: 1.7; }
 ul { list-style: none; margin: 0; padding: 0; }
@@ -60,7 +111,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .icon-xs { width: 0.875rem; height: 0.875rem; }
 
 .skip-link { position: absolute; left: -999px; }
-.skip-link:focus { left: 0.75rem; top: 0.75rem; z-index: 100; padding: 0.5rem 1rem; border-radius: 999px; background: var(--navy-900); color: #fff; }
+.skip-link:focus { left: 0.75rem; top: 0.75rem; z-index: 100; padding: 0.5rem 1rem; border-radius: 999px; background: var(--kundah); color: var(--black-950); }
 
 /* ── Header: sits over the hero, transparent, no border ─────── */
 .site-header {
@@ -84,7 +135,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: 0; right: 0; top: 0;
   bottom: -1.5rem;
   z-index: -1;
-  background: rgba(10, 17, 34, 0.5);
+  background: rgba(8, 8, 9, 0.5);
   -webkit-mask:
     linear-gradient(#000, #000) top / 100% calc(100% - 1.5rem + 2px) no-repeat,
     url("../assets/img/torn-edge.svg") bottom / 100% 1.5rem no-repeat;
@@ -100,7 +151,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
 .logo-name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
 .logo-name span { color: #ef9f00; }
-.logo-strap { margin-top: 0.25rem; font-size: 0.5rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #d9d3c8; }
+.logo-strap { font-family: var(--font-logo-strap); margin-top: 0.25rem; font-size: 0.5rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #d9d3c8; }
 
 /* Primary nav: hidden on phones, shown from 1024px */
 .primary-nav { display: none; }
@@ -126,10 +177,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   flex-direction: column;
   background: var(--surface);
   color: var(--text-primary);
-  box-shadow: -12px 0 40px rgba(15, 24, 48, 0.25);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
 }
 .mobile-menu:popover-open { display: flex; }
-.mobile-menu::backdrop { background: rgba(15, 24, 48, 0.45); }
+.mobile-menu::backdrop { background: rgba(0, 0, 0, 0.45); }
 .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 1rem 0 1.25rem; }
 .mobile-menu-head .icon-btn:hover { background: var(--surface-sunken); }
 .eyebrow { font-size: calc(0.75rem + 5px); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
@@ -155,10 +206,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   height: 2.75rem; padding: 0 1.25rem; border-radius: 999px;
-  background: var(--navy-900); color: #fff; font-weight: 600; font-size: calc(0.9375rem + 5px); text-decoration: none;
+  background: var(--kundah); color: var(--black-950); font-weight: 600; font-size: calc(0.9375rem + 5px); text-decoration: none;
   transition: background 0.2s;
 }
-.btn-primary:hover { background: linear-gradient(135deg, #f7c35a, #ef9f00 45%, #c97f00); color: var(--navy-950); }
+.btn-primary:hover { background: linear-gradient(135deg, #f7c35a, #ef9f00 45%, #c97f00); }
 .btn-block { width: 100%; }
 
 /* Social icons */
@@ -167,7 +218,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .socials a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
 .socials .soon { opacity: 0.4; }
 .socials-dark a, .socials-dark .soon { width: 2.25rem; height: 2.25rem; color: var(--text-muted); }
-.socials-dark a:hover { background: var(--navy-50); color: var(--text-primary); }
+.socials-dark a:hover { background: var(--surface-sunken); color: var(--text-primary); }
 
 /* ── Search panel: drops down from the top ──────────────────── */
 .search-panel {
@@ -179,16 +230,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border: 0;
   background: var(--surface);
   color: var(--text-primary);
-  box-shadow: 0 12px 30px rgba(15, 24, 48, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
-.search-panel::backdrop { background: rgba(15, 24, 48, 0.35); }
+.search-panel::backdrop { background: rgba(0, 0, 0, 0.35); }
 .search-panel form { display: flex; align-items: center; gap: 0.75rem; max-width: 72rem; margin: 0 auto; }
-.search-panel input { flex: 1; min-width: 0; height: 2.75rem; border: 0; outline: none; background: transparent; font: calc(1rem + 5px) var(--font-serif); color: inherit; }
+.search-panel input { flex: 1; min-width: 0; height: 2.75rem; border: 0; outline: none; background: transparent; font: calc(1rem + 5px) var(--font-sans); color: inherit; }
 .search-panel .icon-btn:hover { background: var(--surface-sunken); }
 .search-panel .btn-primary { display: none; }
 
 /* ── Hero: full screen height and width ─────────────────────── */
-.hero { position: relative; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: var(--navy-950); }
+.hero { position: relative; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: var(--black-950); }
 .hero-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
 /* ── Larger screens ─────────────────────────────────────────── */
@@ -205,7 +256,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     font-size: calc(0.875rem + 5px); font-weight: 500; text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
   }
-  .btn-signin:hover { background: #fff; color: var(--navy-900); }
+  .btn-signin:hover { background: #fff; color: var(--black-950); }
   .search-panel .btn-primary { display: inline-flex; }
 }
 
@@ -229,7 +280,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .dropdown {
     position: absolute; top: 100%; left: 0; min-width: 10rem;
     padding: 0.25rem 0; margin-top: 0.5rem;
-    background: var(--surface); box-shadow: 0 12px 30px rgba(15, 24, 48, 0.2);
+    background: var(--surface); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     opacity: 0; visibility: hidden; transition: opacity 0.15s;
   }
   .dropdown::before { content: ""; position: absolute; inset: -0.5rem 0 auto 0; height: 0.5rem; } /* hover bridge */
@@ -252,8 +303,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ── Footer (copied from the live site) ─────────────────────── */
 .site-footer {
-  background: var(--navy-900);
-  color: #e3e6ee;
+  background: var(--black-900);
+  color: #e6e6e4;
   border-top: 3px solid transparent;
   border-image: linear-gradient(90deg, #b87a0a, #f7c75a 50%, #b87a0a) 1;
 }
@@ -264,27 +315,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin: 0 auto;
   padding: 3.5rem 1.25rem;
 }
-.footer-blurb { margin: 1.25rem 0 0; max-width: 20rem; font-size: 0.875rem; line-height: 1.625; color: rgba(211, 216, 228, 0.75); }
+.footer-blurb { margin: 1.25rem 0 0; max-width: 20rem; font-size: 0.875rem; line-height: 1.625; color: rgba(222, 222, 219, 0.75); }
 .footer-socials { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; }
 .footer-socials a {
   display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.15); color: #e3e6ee;
+  border: 1px solid rgba(255, 255, 255, 0.15); color: #e6e6e4;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
-.footer-socials a:hover { border-color: var(--kundah); background: var(--kundah); color: var(--navy-900); }
+.footer-socials a:hover { border-color: var(--kundah); background: var(--kundah); color: var(--black-950); }
 .footer-col h3 {
-  margin: 0; font-size: 0.9375rem; font-weight: 700; text-transform: lowercase;
+  font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0;
   background-image: linear-gradient(100deg, #d98f00 0%, #f7c75a 50%, #ef9f00 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .footer-col ul { margin-top: 1rem; display: grid; gap: 0.625rem; }
-.footer-col a { font-size: 0.875rem; text-decoration: none; color: rgba(211, 216, 228, 0.8); transition: color 0.2s; }
+.footer-col a { font-size: 0.875rem; text-decoration: none; color: rgba(222, 222, 219, 0.8); transition: color 0.2s; }
 .footer-col a:hover { color: #fff; }
-.footer-contact { gap: 0.75rem !important; font-size: 0.875rem; line-height: 1.5; color: rgba(211, 216, 228, 0.8); }
+.footer-contact { gap: 0.75rem !important; font-size: 0.875rem; line-height: 1.5; color: rgba(222, 222, 219, 0.8); }
 .footer-contact li { display: flex; align-items: flex-start; gap: 0.5rem; }
 .footer-contact .icon { margin-top: 0.2rem; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.footer-bottom-inner { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1.25rem; font-size: 0.75rem; color: rgba(211, 216, 228, 0.6); }
+.footer-bottom-inner { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1.25rem; font-size: 0.75rem; color: rgba(222, 222, 219, 0.6); }
 .footer-bottom p { margin: 0; }
 
 @media (min-width: 640px) {
@@ -308,8 +359,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: 6rem 1.25rem 2rem;
   text-align: center;
   color: #fff;
-  /* gentle shade behind the words only, so the photo stays bright at the edges */
-  background: radial-gradient(ellipse 60% 45% at 50% 52%, rgba(10, 17, 34, 0.45), rgba(10, 17, 34, 0));
+  /* circular shade: lightest in the middle, darkest in the corners */
+  background: radial-gradient(circle farthest-corner at 50% 50%,
+    rgba(8, 8, 9, 0.3) 0%, rgba(8, 8, 9, 0.38) 30%, rgba(8, 8, 9, 0.68) 65%, rgba(8, 8, 9, 0.92) 100%);
 }
 .hero-badge {
   display: inline-block;
@@ -323,11 +375,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .hero-title {
   margin: 1.5rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 1.2rem + 4.5vw, 4.75rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: var(--size-hero);
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 .hero-amp { font-size: 0.8em; }
